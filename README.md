@@ -1,0 +1,16 @@
+<p align="center">
+  <img src="Click_logo_noir.png" alt="Click" width="240">
+</p>
+
+# Click
+
+Marketplace de seconde main développée en **Clean Architecture**, exposée via une **API REST**.
+
+## Binôme
+
+- Quentin COUTEREAU
+- Semih AKTAS
+
+## Sujet
+
+Application de vente d'objets de seconde main entre particuliers : gestion des comptes, publication d'annonces avec images stockées côté serveur et messagerie instantanée entre acheteurs et vendeurs.
