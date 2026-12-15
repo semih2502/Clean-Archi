@@ -1,0 +1,21 @@
+meta {
+  name: Hello world
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:3000
+  body: none
+  auth: none
+}
+
+tests {
+  test("statut 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("renvoie { message: \"Hello world\" }", function () {
+    expect(res.getBody()).to.eql({ message: "Hello world" });
+  });
+}
