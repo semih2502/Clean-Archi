@@ -15,11 +15,28 @@ Marketplace de seconde main développée en **Clean Architecture**, exposée via
 
 Application de vente d'objets de seconde main entre particuliers : gestion des comptes, publication d'annonces avec images stockées côté serveur et messagerie instantanée entre acheteurs et vendeurs.
 
+## Stack
+
+- **TypeScript**, transcompilé en **JavaScript** et exécuté par **Node.js**
+- **Express** pour l'API REST
+- **TypeORM** pour l'accès à la base de données (SQLite)
+
 ## Démarrage
 
+L'API se trouve dans le dossier `api/`.
+
 ```bash
+cd api
 npm install
+cp .env.example .env   # facultatif : port et chemin de la base
 npm run dev     # live-reload avec nodemon + tsx (relance à chaque modif dans src/)
 npm run build   # compile TypeScript vers dist/
 npm start       # lance la version compilée
 ```
+
+## Routes
+
+| Méthode | Route     | Description               |
+| ------- | --------- | ------------------------- |
+| GET     | `/health` | État de l'API             |
+| GET     | `/users`  | Liste des utilisateurs    |
