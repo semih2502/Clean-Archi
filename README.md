@@ -19,7 +19,7 @@ Application de vente d'objets de seconde main entre particuliers : gestion des c
 
 - **TypeScript**, transcompilé en **JavaScript** et exécuté par **Node.js**
 - **Express** pour l'API REST
-- **TypeORM** pour l'accès à la base de données (**MySQL**, driver mysql2)
+- **TypeORM** pour l'accès à la base de données (**PostgreSQL**, driver pg)
 
 ## Démarrage
 
@@ -28,7 +28,7 @@ L'API se trouve dans le dossier `api/`.
 ```bash
 cd api
 npm install
-cp .env.example .env   # puis renseigner les accès MySQL (la base DB_NAME doit exister)
+cp .env.example .env   # puis renseigner les accès PostgreSQL (la base DB_NAME doit exister)
 npm run dev     # live-reload avec nodemon + tsx (relance à chaque modif dans src/)
 npm run build   # compile TypeScript vers dist/
 npm start       # lance la version compilée
