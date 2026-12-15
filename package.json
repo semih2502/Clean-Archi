@@ -1,0 +1,19 @@
+{
+  "name": "click",
+  "version": "1.0.0",
+  "description": "Marketplace de seconde main en Clean Architecture, exposée via une API REST",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "nodemon",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "author": "Quentin COUTEREAU, Semih AKTAS",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

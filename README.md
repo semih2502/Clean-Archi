@@ -14,3 +14,12 @@ Marketplace de seconde main développée en **Clean Architecture**, exposée via
 ## Sujet
 
 Application de vente d'objets de seconde main entre particuliers : gestion des comptes, publication d'annonces avec images stockées côté serveur et messagerie instantanée entre acheteurs et vendeurs.
+
+## Démarrage
+
+```bash
+npm install
+npm run dev     # live-reload avec nodemon + tsx (relance à chaque modif dans src/)
+npm run build   # compile TypeScript vers dist/
+npm start       # lance la version compilée
+```
