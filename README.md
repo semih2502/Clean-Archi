@@ -28,7 +28,8 @@ L'API se trouve dans le dossier `api/`.
 ```bash
 cd api
 npm install
-cp .env.example .env   # puis renseigner les accès PostgreSQL (la base DB_NAME doit exister)
+cp .env.example .env          # port de l'API et accès PostgreSQL
+docker compose up -d --wait   # démarre PostgreSQL et crée la base DB_NAME
 npm run dev     # live-reload avec nodemon + tsx (relance à chaque modif dans src/)
 npm run build   # compile TypeScript vers dist/
 npm start       # lance la version compilée
@@ -38,5 +39,9 @@ npm start       # lance la version compilée
 
 | Méthode | Route     | Description               |
 | ------- | --------- | ------------------------- |
+| GET     | `/`       | Hello world               |
 | GET     | `/health` | État de l'API             |
 | GET     | `/users`  | Liste des utilisateurs    |
+| POST    | `/users`  | Création d'un utilisateur |
+
+La collection Bruno pour tester ces routes est dans `bruno/`.

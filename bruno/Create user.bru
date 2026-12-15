@@ -1,0 +1,32 @@
+meta {
+  name: Create user
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email}}"
+  }
+}
+
+script:pre-request {
+  bru.setVar("email", `test-${Date.now()}@example.com`);
+}
+
+tests {
+  test("statut 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("renvoie l'utilisateur créé", function () {
+    expect(res.getBody().id).to.be.a("string");
+    expect(res.getBody().email).to.equal(bru.getVar("email"));
+  });
+}

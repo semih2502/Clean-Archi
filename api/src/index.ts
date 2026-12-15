@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import "dotenv/config";
 import { app } from "./app";
-import { AppDataSource } from "./database/data-source";
+import { AppDataSource } from "./datasource";
 
 const port = Number(process.env.PORT ?? 3000);
 
