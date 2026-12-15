@@ -6,7 +6,7 @@ export const app = express();
 app.use(express.json());
 
 app.get("/", (_req, res) => {
-  res.json({ message: "Bienvenue sur l'API Click" });
+  res.json({ message: "Hello world" });
 });
 
 app.get("/health", (_req, res) => {
