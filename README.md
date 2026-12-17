@@ -37,11 +37,12 @@ npm start       # lance la version compilée
 
 ## Routes
 
-| Méthode | Route     | Description               |
-| ------- | --------- | ------------------------- |
-| GET     | `/`       | Hello world               |
-| GET     | `/health` | État de l'API             |
-| GET     | `/users`  | Liste des utilisateurs    |
-| POST    | `/users`  | Création d'un utilisateur |
+| Méthode | Route       | Description               |
+| ------- | ----------- | ------------------------- |
+| GET     | `/`         | Hello world               |
+| GET     | `/health`   | État de l'API             |
+| GET     | `/users`    | Liste des utilisateurs    |
+| POST    | `/users`    | Création d'un utilisateur |
+| POST    | `/annonces` | Création d'une annonce    |
 
 La collection Bruno pour tester ces routes est dans `bruno/`.

@@ -1,0 +1,45 @@
+meta {
+  name: Créer une annonce
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/annonces
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titre": "Voiture",
+    "description": "Porsche très bon état.",
+    "prixEnCentimes": 15000000,
+    "etat": "comme_neuf"
+  }
+}
+
+script:post-response {
+  // Réutilisé par la requête « Ajouter une photo ».
+  bru.setVar("annonceId", res.getBody().id);
+}
+
+tests {
+  test("statut 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("en-tête Location vers la ressource créée", function () {
+    expect(res.getHeader("location")).to.equal(`/annonces/${res.getBody().id}`);
+  });
+  
+  test("renvoie l'annonce créée", function () {
+    expect(res.getBody().id).to.be.a("string");
+    // Comparé au body envoyé : le test reste valable quand on change les valeurs.
+    const envoye = req.getBody();
+    expect(res.getBody().titre).to.equal(envoye.titre.trim());
+    expect(res.getBody().description).to.equal(envoye.description.trim());
+    expect(res.getBody().prixEnCentimes).to.equal(envoye.prixEnCentimes);
+    expect(res.getBody().etat).to.equal(envoye.etat);
+  });
+}

@@ -1,5 +1,6 @@
 import { DataSource } from "typeorm";
 import { User } from "./entities/User";
+import { AnnonceEntity } from "./infrastructure/typeorm/AnnonceEntity";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -8,7 +9,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USER ?? "postgres",
   password: process.env.DB_PASSWORD ?? "",
   database: process.env.DB_NAME ?? "click",
-  entities: [User],
+  entities: [User, AnnonceEntity],
   // Affiche les requêtes SQL dans le terminal.
   logging: true,
   // Crée et met à jour les tables depuis les entités : développement uniquement.

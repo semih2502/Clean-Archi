@@ -1,0 +1,35 @@
+meta {
+  name: Ajouter une photo
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/annonces/ba1a5aa4-8802-405b-b363-650faa4aa47d/photos
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  photo: @file(C:\Users\Aktas\OneDrive\Bureau\Fond d'écran\2 porsches.jpg) @contentType(image/jpeg)
+}
+
+tests {
+  test("statut 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("en-tête Location vers la photo", function () {
+    expect(res.getHeader("location")).to.match(/^\/uploads\/annonces\/[0-9a-f-]+\.png$/);
+  });
+  
+  test("la photo est ajoutée à l'annonce", function () {
+    expect(res.getBody().id).to.equal(bru.getVar("annonceId"));
+    expect(res.getBody().photos).to.include(res.getHeader("location"));
+  });
+}
+
+docs {
+  Lancer d'abord « Créer une annonce » : elle enregistre {{annonceId}}.
+  Formats acceptés : JPEG, PNG, WebP. 5 Mo maximum, 10 photos par annonce.
+}
