@@ -4,7 +4,7 @@ import { AnnonceRepository } from "../../domain/annonce/AnnonceRepository";
 export interface CreerAnnonceInput {
   titre: string;
   description: string;
-  prixEnCentimes: number;
+  prix: number;
   etat: EtatAnnonce;
 }
 
@@ -23,7 +23,7 @@ export class CreerAnnonce {
       id: this.deps.genererId(),
       titre: input.titre,
       description: input.description,
-      prixEnCentimes: input.prixEnCentimes,
+      prix: input.prix,
       etat: input.etat,
       dateCreation: this.deps.maintenant(),
       photos: [],

@@ -20,7 +20,7 @@ function versJson(annonce: Annonce) {
     id: annonce.id,
     titre: annonce.titre,
     description: annonce.description,
-    prixEnCentimes: annonce.prixEnCentimes,
+    prix: annonce.prix,
     etat: annonce.etat,
     dateCreation: annonce.dateCreation.toISOString(),
     photos: annonce.photos.map(urlPhoto),

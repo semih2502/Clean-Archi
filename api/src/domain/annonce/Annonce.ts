@@ -7,15 +7,21 @@ export type EtatAnnonce = (typeof ETATS_ANNONCE)[number];
 export const TITRE_LONGUEUR_MIN = 3;
 export const TITRE_LONGUEUR_MAX = 100;
 export const DESCRIPTION_LONGUEUR_MAX = 5000;
-export const PRIX_MAX_EN_CENTIMES = 100_000_000; // 1 000 000 €
+export const PRIX_MAX = 1_000_000; // en euros
+
+// Un prix en euros a au plus 2 décimales (les centimes).
+// La tolérance absorbe les approximations des flottants (ex. 0.1 + 0.2).
+export function aAuPlusDeuxDecimales(montant: number): boolean {
+  return Math.abs(montant * 100 - Math.round(montant * 100)) < 1e-6;
+}
 export const NB_PHOTOS_MAX = 10;
 
 export interface AnnonceProps {
   id: string;
   titre: string;
   description: string;
-  // Le prix est stocké en centimes : un entier évite les erreurs d'arrondi des flottants.
-  prixEnCentimes: number;
+  // Prix en euros, au plus 2 décimales (ex. 149.99).
+  prix: number;
   etat: EtatAnnonce;
   dateCreation: Date;
   // Noms des fichiers photo, dans l'ordre d'ajout. Le stockage réel est hors du domaine.
@@ -41,12 +47,13 @@ export class Annonce {
       );
     }
     if (
-      !Number.isInteger(props.prixEnCentimes) ||
-      props.prixEnCentimes < 0 ||
-      props.prixEnCentimes > PRIX_MAX_EN_CENTIMES
+      !Number.isFinite(props.prix) ||
+      props.prix < 0 ||
+      props.prix > PRIX_MAX ||
+      !aAuPlusDeuxDecimales(props.prix)
     ) {
       throw new DomainError(
-        `Le prix doit être un nombre entier de centimes entre 0 et ${PRIX_MAX_EN_CENTIMES}`,
+        `Le prix doit être compris entre 0 et ${PRIX_MAX} €, avec au plus 2 décimales`,
       );
     }
     if (!ETATS_ANNONCE.includes(props.etat)) {
@@ -58,7 +65,10 @@ export class Annonce {
       throw new DomainError(`Une annonce ne peut pas avoir plus de ${NB_PHOTOS_MAX} photos`);
     }
 
-    return new Annonce({ ...props, titre, description, photos: [...photos] });
+    // Arrondi au centime pour effacer les approximations des flottants (ex. 0.30000000000000004).
+    const prix = Math.round(props.prix * 100) / 100;
+
+    return new Annonce({ ...props, titre, description, prix, photos: [...photos] });
   }
 
   peutAjouterPhoto(): boolean {
@@ -81,8 +91,8 @@ export class Annonce {
   get description(): string {
     return this.props.description;
   }
-  get prixEnCentimes(): number {
-    return this.props.prixEnCentimes;
+  get prix(): number {
+    return this.props.prix;
   }
   get etat(): EtatAnnonce {
     return this.props.etat;

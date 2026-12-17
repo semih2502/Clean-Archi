@@ -14,7 +14,7 @@ body:json {
   {
     "titre": "Voiture",
     "description": "Porsche très bon état.",
-    "prixEnCentimes": 15000000,
+    "prix": 149999.99,
     "etat": "comme_neuf"
   }
 }
@@ -39,7 +39,7 @@ tests {
     const envoye = req.getBody();
     expect(res.getBody().titre).to.equal(envoye.titre.trim());
     expect(res.getBody().description).to.equal(envoye.description.trim());
-    expect(res.getBody().prixEnCentimes).to.equal(envoye.prixEnCentimes);
+    expect(res.getBody().prix).to.equal(envoye.prix);
     expect(res.getBody().etat).to.equal(envoye.etat);
   });
 }

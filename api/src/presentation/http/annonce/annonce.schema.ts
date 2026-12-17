@@ -1,8 +1,9 @@
 import { z } from "zod";
 import {
+  aAuPlusDeuxDecimales,
   DESCRIPTION_LONGUEUR_MAX,
   ETATS_ANNONCE,
-  PRIX_MAX_EN_CENTIMES,
+  PRIX_MAX,
   TITRE_LONGUEUR_MAX,
   TITRE_LONGUEUR_MIN,
 } from "../../../domain/annonce/Annonce";
@@ -22,11 +23,11 @@ export const creerAnnonceSchema = z.strictObject({
       DESCRIPTION_LONGUEUR_MAX,
       `La description doit contenir au plus ${DESCRIPTION_LONGUEUR_MAX} caractères`,
     ),
-  prixEnCentimes: z
-    .number({ error: "Le prix (en centimes) est requis" })
-    .int("Le prix doit être un nombre entier de centimes")
+  prix: z
+    .number({ error: "Le prix est requis, sous forme de nombre en euros (ex. 149.99)" })
     .min(0, "Le prix ne peut pas être négatif")
-    .max(PRIX_MAX_EN_CENTIMES, `Le prix ne peut pas dépasser ${PRIX_MAX_EN_CENTIMES} centimes`),
+    .max(PRIX_MAX, `Le prix ne peut pas dépasser ${PRIX_MAX} €`)
+    .refine(aAuPlusDeuxDecimales, "Le prix doit avoir au plus 2 décimales"),
   etat: z.enum(ETATS_ANNONCE, {
     error: `L'état doit valoir : ${ETATS_ANNONCE.join(", ")}`,
   }),

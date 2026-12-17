@@ -15,8 +15,14 @@ export class AnnonceEntity {
   @Column({ type: "text" })
   description!: string;
 
-  @Column({ type: "integer" })
-  prixEnCentimes!: number;
+  // Décimal exact en euros. PostgreSQL renvoie un numeric sous forme de texte : on le reconvertit.
+  @Column({
+    type: "numeric",
+    precision: 12,
+    scale: 2,
+    transformer: { to: (prix: number) => prix, from: (prix: string) => Number(prix) },
+  })
+  prix!: number;
 
   @Column({ type: "varchar", length: 20 })
   etat!: string;
