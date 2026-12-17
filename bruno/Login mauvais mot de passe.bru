@@ -1,0 +1,24 @@
+meta {
+  name: Login mauvais mot de passe
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "mauvais-mot-de-passe"
+  }
+}
+
+tests {
+  test("statut 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

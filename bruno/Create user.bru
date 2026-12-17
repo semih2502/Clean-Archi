@@ -12,12 +12,14 @@ post {
 
 body:json {
   {
-    "email": "{{email}}"
+    "email": "{{email}}",
+    "password": "{{password}}"
   }
 }
 
 script:pre-request {
   bru.setVar("email", `test-${Date.now()}@example.com`);
+  bru.setVar("password", "motdepasse-de-test");
 }
 
 tests {
@@ -25,8 +27,8 @@ tests {
     expect(res.getStatus()).to.equal(201);
   });
 
-  test("renvoie l'utilisateur créé", function () {
-    expect(res.getBody().id).to.be.a("string");
+  test("renvoie l'utilisateur créé, sans son mot de passe", function () {
+    expect(res.getBody()).to.have.all.keys("id", "email", "createdAt");
     expect(res.getBody().email).to.equal(bru.getVar("email"));
   });
 }
