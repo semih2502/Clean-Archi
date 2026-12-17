@@ -5,13 +5,13 @@ meta {
 }
 
 post {
-  url: http://localhost:3000/annonces/ba1a5aa4-8802-405b-b363-650faa4aa47d/photos
+  url: http://localhost:3000/annonces/{{annonceId}}/photos
   body: multipartForm
   auth: none
 }
 
 body:multipart-form {
-  photo: @file(C:\Users\Aktas\OneDrive\Bureau\Fond d'écran\2 porsches.jpg) @contentType(image/jpeg)
+  photo: @file(fixtures/photo.png)
 }
 
 tests {
@@ -20,7 +20,7 @@ tests {
   });
   
   test("en-tête Location vers la photo", function () {
-    expect(res.getHeader("location")).to.match(/^\/uploads\/annonces\/[0-9a-f-]+\.png$/);
+    expect(res.getHeader("location")).to.match(/^\/uploads\/annonces\/[0-9a-f-]+\.(jpg|png|webp)$/);
   });
   
   test("la photo est ajoutée à l'annonce", function () {

@@ -1,0 +1,25 @@
+meta {
+  name: Me
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:3000/users/me
+  body: none
+  auth: none
+}
+
+docs {
+  Bruno renvoie tout seul le cookie reçu au login, comme un navigateur.
+}
+
+tests {
+  test("statut 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("renvoie la personne connectée", function () {
+    expect(res.getBody().email).to.equal(bru.getVar("email"));
+  });
+}

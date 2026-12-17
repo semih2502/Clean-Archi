@@ -35,14 +35,53 @@ npm run build   # compile TypeScript vers dist/
 npm start       # lance la version compilée
 ```
 
+Si l'API refuse de démarrer après un changement de modèle (`contains null values`), recréez la base de développement, **ce qui efface ses données** : `docker compose down -v && docker compose up -d --wait`.
+
+## Architecture
+
+Les dépendances vont toujours vers le métier : une couche n'importe jamais celle du dessous, qui lui est injectée par constructeur.
+
+| Couche         | Dossier (`api/src/`)          | Contenu                                                |
+| -------------- | ----------------------------- | ------------------------------------------------------ |
+| Entités        | `entities/`                   | `User`, `Session` : aucune dépendance technique        |
+| Cas d'usage    | `use-cases/`                  | `CreateUser`, `Login`, `Logout`, `Authenticate`        |
+| Adaptateurs    | `controllers/`, `interfaces/` | Controllers et contrats (repositories, validateurs...) |
+| Infrastructure | `infrastructure/`             | Express, TypeORM, argon2, zod                          |
+
+`Main.ts` crée l'app Express et la connexion à la base, puis instancie les routeurs.
+
+## Sessions
+
+1. `POST /sessions` vérifie le mot de passe (argon2) et crée en base une session identifiée par un UUID aléatoire, valable 7 jours.
+2. L'ID est stocké côté client dans un cookie `HttpOnly`, `SameSite=Lax`, et `Secure` en production.
+3. Le navigateur le renvoie automatiquement à chaque requête.
+4. Le middleware `requireAuth` vérifie la session et transmet `user` au controller, ou répond 401.
+
+Pour réserver une route aux personnes connectées :
+
+```ts
+const requireAuth = createRequireAuth(this.dataSource);
+
+this.app.post(
+  "/listings",
+  requireAuth, // avant multer, pour ne pas accepter de fichier d'un inconnu
+  handleAuthenticated((req) => this.listingController.create(req)),
+);
+```
+
+Le controller reçoit un `IAuthenticatedRequest`. L'auteur se lit dans `req.user.id`, jamais dans `req.body`.
+
 ## Routes
 
-| Méthode | Route       | Description               |
-| ------- | ----------- | ------------------------- |
-| GET     | `/`         | Hello world               |
-| GET     | `/health`   | État de l'API             |
-| GET     | `/users`    | Liste des utilisateurs    |
-| POST    | `/users`    | Création d'un utilisateur |
-| POST    | `/annonces` | Création d'une annonce    |
+| Méthode | Route               | Connexion | Description                  |
+| ------- | ------------------- | --------- | ---------------------------- |
+| GET     | `/`                 |           | Hello world                  |
+| GET     | `/health`           |           | État de l'API                |
+| POST    | `/users`            |           | Création d'un compte         |
+| GET     | `/users/me`         | Requise   | Compte de la personne connectée |
+| POST    | `/sessions`         |           | Connexion                    |
+| DELETE  | `/sessions/current` | Requise   | Déconnexion                  |
+| POST    | `/annonces`         |           | Création d'une annonce       |
+| POST    | `/annonces/:id/photos` |        | Ajout d'une photo (multipart, champ `photo`) |
 
-La collection Bruno pour tester ces routes est dans `bruno/`.
+La collection Bruno pour tester ces routes est dans `bruno/`, à lancer dans l'ordre.

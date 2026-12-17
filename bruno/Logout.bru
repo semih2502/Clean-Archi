@@ -1,0 +1,17 @@
+meta {
+  name: Logout
+  type: http
+  seq: 7
+}
+
+delete {
+  url: http://localhost:3000/sessions/current
+  body: none
+  auth: none
+}
+
+tests {
+  test("statut 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

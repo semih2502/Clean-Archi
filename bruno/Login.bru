@@ -1,0 +1,30 @@
+meta {
+  name: Login
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3000/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "{{password}}"
+  }
+}
+
+tests {
+  test("statut 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("dépose l'ID de session dans un cookie HttpOnly", function () {
+    const cookie = String(res.getHeader("set-cookie"));
+    expect(cookie).to.match(/sessionId=[0-9a-f-]{36}/);
+    expect(cookie).to.include("HttpOnly");
+  });
+}

@@ -3,12 +3,12 @@ import { MulterError } from "multer";
 import { DomainError, NotFoundError } from "../../../domain/errors";
 import { CHAMP_PHOTO, TAILLE_PHOTO_MAX_EN_OCTETS } from "./uploadPhoto";
 
-// Dernier middleware : traduit les erreurs en réponses JSON.
+// Traduit les erreurs propres aux annonces (domaine, multer) en réponses JSON.
 export function errorHandler(
   error: unknown,
   _req: Request,
   res: Response,
-  _next: NextFunction,
+  next: NextFunction,
 ): void {
   if (error instanceof NotFoundError) {
     res.status(404).json({ message: error.message });
@@ -33,12 +33,6 @@ export function errorHandler(
     return;
   }
 
-  // JSON mal formé dans le corps de la requête (levé par express.json()).
-  if (error instanceof SyntaxError && "status" in error && error.status === 400) {
-    res.status(400).json({ message: "Le corps de la requête n'est pas un JSON valide" });
-    return;
-  }
-
-  console.error(error);
-  res.status(500).json({ message: "Erreur interne du serveur" });
+  // Le reste est traité par le gestionnaire d'erreurs global (infrastructure/express).
+  next(error);
 }

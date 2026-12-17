@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { errorHandler } from "../middlewares/errorHandler";
 import { uploadPhoto } from "../middlewares/uploadPhoto";
 import { validateBody } from "../middlewares/validateBody";
 import { AnnonceController } from "./annonce.controller";
@@ -9,6 +10,7 @@ export function creerAnnonceRouter(controller: AnnonceController): Router {
 
   router.post("/", validateBody(creerAnnonceSchema), controller.creer);
   router.post("/:id/photos", uploadPhoto, controller.ajouterPhoto);
+  router.use(errorHandler);
 
   return router;
 }
